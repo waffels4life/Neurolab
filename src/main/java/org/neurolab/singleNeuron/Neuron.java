@@ -22,7 +22,7 @@ public final class Neuron {
             sum += inputs[i] * weights[i];
         }
 
-        return sum;
+        return sum > 0 ? 1 : 0;
     }
 
     private static void validateLength(double[] inputs, double[] weights) {
