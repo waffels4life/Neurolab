@@ -9,6 +9,13 @@ public final class Neuron {
 
     private double bias;
 
+    private String name;
+
+    public Neuron(double[] weights, double bias, String name) {
+        this(weights, bias);
+        this.name = name;
+    }
+
     public Neuron(double[] weights, double bias) {
         Objects.requireNonNull(weights, "weights must not be null");
         if (weights.length == 0) {
@@ -55,5 +62,9 @@ public final class Neuron {
 
     public double getBias() {
         return bias;
+    }
+
+    public String getName() {
+        return name;
     }
 }
