@@ -13,6 +13,17 @@ public final class NeuronsNetworkLogicalGate {
             {1, 1}
     };
 
+    /*
+     * ex:
+     *
+     * AND learned in 6 epochs
+     * OR learned in 4 epochs
+     * NAND learned in 6 epochs
+     * input 0.0,0.0 -> 0.0 (expected 0.0)
+     * input 0.0,1.0 -> 1.0 (expected 1.0)
+     * input 1.0,0.0 -> 1.0 (expected 1.0)
+     * input 1.0,1.0 -> 0.0 (expected 0.0)
+     */
     public static void startNetwork() {
         Neuron andNeuron = new Neuron(new double[]{0, 0}, 0, "AND");
         Neuron orNeuron = new Neuron(new double[]{0, 0}, 0, "OR");
