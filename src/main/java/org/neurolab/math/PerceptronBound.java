@@ -38,7 +38,7 @@ public final class PerceptronBound {
         double[] ideal = {1, 1, -1.5};
 
         double idealLength = length(ideal);
-        double gamma = Double.MAX_VALUE;
+        double gamma = Double.POSITIVE_INFINITY;
         double r = 0;
 
         for (int i = 0; i < x.length; i++) {
