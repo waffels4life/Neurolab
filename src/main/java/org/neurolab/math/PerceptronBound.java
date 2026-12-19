@@ -1,6 +1,6 @@
 package org.neurolab.math;
 
-import org.neurolab.exception.InputWeightLengthMissMatchException;
+import org.neurolab.exception.InputWeightLengthMisMatchException;
 
 import java.util.Objects;
 
@@ -92,7 +92,7 @@ public final class PerceptronBound {
         Objects.requireNonNull(b);
 
         if (a.length != b.length) {
-            throw new InputWeightLengthMissMatchException();
+            throw new InputWeightLengthMisMatchException();
         }
         double sum = 0;
         for (int i = 0; i < a.length; i++) {
