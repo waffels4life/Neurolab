@@ -1,6 +1,6 @@
 package org.neurolab.singleNeuron;
 
-import org.neurolab.exception.InputWeightLengthMissMatchException;
+import org.neurolab.exception.InputWeightLengthMisMatchException;
 
 import java.util.Objects;
 
@@ -39,7 +39,7 @@ public final class Neuron {
 
     private static void validateLength(double[] inputs, double[] weights) {
         if (inputs.length != weights.length) {
-            throw new InputWeightLengthMissMatchException(
+            throw new InputWeightLengthMisMatchException(
                     "Input and Weight length miss matched. "
                             + "[Input: " + inputs.length + "]"
                             + "[Weight: " + weights.length + "]"
