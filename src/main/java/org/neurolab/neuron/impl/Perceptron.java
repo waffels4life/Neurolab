@@ -1,22 +1,23 @@
-package org.neurolab.singleNeuron;
+package org.neurolab.neuron.impl;
 
 import org.neurolab.exception.InputWeightLengthMisMatchException;
+import org.neurolab.neuron.Neuron;
 
 import java.util.Objects;
 
-public final class Neuron {
+public final class Perceptron implements Neuron {
     private final double[] weights;
 
     private double bias;
 
     private String name;
 
-    public Neuron(double[] weights, double bias, String name) {
+    public Perceptron(double[] weights, double bias, String name) {
         this(weights, bias);
         this.name = name;
     }
 
-    public Neuron(double[] weights, double bias) {
+    public Perceptron(double[] weights, double bias) {
         Objects.requireNonNull(weights, "weights must not be null");
         if (weights.length == 0) {
             throw new IllegalArgumentException("weights must not be empty");
@@ -26,7 +27,7 @@ public final class Neuron {
         this.bias = bias;
     }
 
-    public double predict(double[] inputs) {
+    @Override public double predict(double[] inputs) {
         validateLength(inputs, weights);
 
         double sum = this.bias;
