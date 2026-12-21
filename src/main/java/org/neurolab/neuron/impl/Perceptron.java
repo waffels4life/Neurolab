@@ -1,6 +1,6 @@
 package org.neurolab.neuron.impl;
 
-import org.neurolab.exception.InputWeightLengthMisMatchException;
+import org.neurolab.exception.InputWeightLengthMismatchException;
 import org.neurolab.neuron.Neuron;
 
 import java.util.Objects;
@@ -40,7 +40,7 @@ public final class Perceptron implements Neuron {
 
     private static void validateLength(double[] inputs, double[] weights) {
         if (inputs.length != weights.length) {
-            throw new InputWeightLengthMisMatchException(
+            throw new InputWeightLengthMismatchException(
                     "Input and Weight length miss matched. "
                             + "[Input: " + inputs.length + "]"
                             + "[Weight: " + weights.length + "]"
