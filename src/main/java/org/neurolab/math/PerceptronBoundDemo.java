@@ -4,7 +4,7 @@ import org.neurolab.exception.InputWeightLengthMismatchException;
 
 import java.util.Objects;
 
-public final class PerceptronBound {
+public final class PerceptronBoundDemo {
 
     public static void main(String[] args) {
 
