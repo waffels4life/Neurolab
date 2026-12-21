@@ -2,7 +2,7 @@ package org.neurolab.network;
 
 import org.neurolab.neuron.impl.Perceptron;
 
-public final class NeuronsNetworkLogicalGate {
+public final class XorNetwork {
     private static final double LEARNING_RATE = 0.5;
     private static final int MAX_EPOCHS = 100;
 
