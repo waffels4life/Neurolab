@@ -38,6 +38,16 @@ public final class Perceptron implements Neuron {
         return sum > 0 ? 1 : 0;
     }
 
+    @Override public void learn(double[] inputs, double target, double learningRate) {
+        double error = target - predict(inputs);
+
+        for (int i = 0; i < this.weights.length; i++) {
+            weights[i] = weights[i] + (learningRate * error * inputs[i]);
+        }
+
+        bias += learningRate * error;
+    }
+
     private static void validateLength(double[] inputs, double[] weights) {
         if (inputs.length != weights.length) {
             throw new InputWeightLengthMismatchException(
@@ -46,15 +56,6 @@ public final class Perceptron implements Neuron {
                             + "[Weight: " + weights.length + "]"
             );
         }
-    }
-
-    public void learn(double[] inputs, double target, double learningRate) {
-        double error = target - predict(inputs);
-        for (int i = 0; i < this.weights.length; i++) {
-            weights[i] = weights[i] + (learningRate * error * inputs[i]);
-        }
-
-        bias += learningRate * error;
     }
 
     public double[] getWeights() {

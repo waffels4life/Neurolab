@@ -1,6 +1,7 @@
 package org.neurolab.neuron;
 
-@FunctionalInterface
 public interface Neuron {
     double predict(double[] inputs);
+
+    void learn(double[] inputs, double target, double learningRate);
 }

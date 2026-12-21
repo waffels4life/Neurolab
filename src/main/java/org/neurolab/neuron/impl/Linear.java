@@ -36,7 +36,7 @@ public final class Linear implements Neuron {
         return sum;
     }
 
-    public void learn(double[] inputs, double target, double learningRate) {
+    @Override public void learn(double[] inputs, double target, double learningRate) {
         double error = target - predict(inputs);
 
         for (int i = 0; i < inputs.length; i++) {
