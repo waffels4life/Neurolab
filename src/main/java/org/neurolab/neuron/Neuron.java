@@ -1,4 +1,4 @@
-package org.neurolab.singleNeuron;
+package org.neurolab.neuron;
 
 import org.neurolab.exception.InputWeightLengthMisMatchException;
 

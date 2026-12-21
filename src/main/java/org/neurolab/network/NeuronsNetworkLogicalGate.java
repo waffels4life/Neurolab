@@ -1,6 +1,6 @@
 package org.neurolab.network;
 
-import org.neurolab.singleNeuron.Neuron;
+import org.neurolab.neuron.Neuron;
 
 public final class NeuronsNetworkLogicalGate {
     private static final double LEARNING_RATE = 0.5;
