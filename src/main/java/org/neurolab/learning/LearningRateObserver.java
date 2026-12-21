@@ -1,4 +1,4 @@
-package org.neurolab.neuron;
+package org.neurolab.learning;
 
 public final class LearningRateObserver {
     public void observe() {

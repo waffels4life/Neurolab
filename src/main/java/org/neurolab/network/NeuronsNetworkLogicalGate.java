@@ -1,6 +1,6 @@
 package org.neurolab.network;
 
-import org.neurolab.neuron.Neuron;
+import org.neurolab.neuron.impl.Perceptron;
 
 public final class NeuronsNetworkLogicalGate {
     private static final double LEARNING_RATE = 0.5;
@@ -25,9 +25,9 @@ public final class NeuronsNetworkLogicalGate {
      * input 1.0,1.0 -> 0.0 (expected 0.0)
      */
     public static void startNetwork() {
-        Neuron andNeuron = new Neuron(new double[]{0, 0}, 0, "AND");
-        Neuron orNeuron = new Neuron(new double[]{0, 0}, 0, "OR");
-        Neuron nandNeuron = new Neuron(new double[]{0, 0}, 0, "NAND");
+        Perceptron andNeuron = new Perceptron(new double[]{0, 0}, 0, "AND");
+        Perceptron orNeuron = new Perceptron(new double[]{0, 0}, 0, "OR");
+        Perceptron nandNeuron = new Perceptron(new double[]{0, 0}, 0, "NAND");
 
         train(andNeuron, new double[]{0, 0, 0, 1});
         train(orNeuron, new double[]{0, 1, 1, 1});
@@ -46,7 +46,7 @@ public final class NeuronsNetworkLogicalGate {
         }
     }
 
-    private static void train(Neuron neuron, double[] targets) {
+    private static void train(Perceptron neuron, double[] targets) {
         for (int epoch = 1; epoch <= MAX_EPOCHS; epoch++) {
             int mistakes = 0;
             for (int i = 0; i < INPUTS.length; i++) {
