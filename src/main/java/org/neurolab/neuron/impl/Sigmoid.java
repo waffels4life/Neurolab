@@ -40,9 +40,8 @@ public final class Sigmoid implements Neuron {
      * The problem is that the output value lacks full maturity. For this reason, we use a formula
      * called 'Sigmoid' to process the data and convert it into a reliable output.
      *
-     * An interesting feature of this formula is its derivative, which exhibits a slight upward trend
-     * at both the high and low ends of the scale. This means that its coefficient of variation reaches
-     * a minimum at the extreme ends of the range.
+     * The derivative of the Sigmoid function reaches its maximum at 0.5 and approaches zero as the
+     * output approaches either 0 or 1.
      *
      * For the gradient, we have two things:
      *      [1] Neuron error level.
@@ -64,14 +63,14 @@ public final class Sigmoid implements Neuron {
 
     @Override public void learn(double[] inputs, double target, double learningRate) {
         double predict = predict(inputs);
-        double error = target - predict;
+        double error = predict - target;
         double gradient = error * predict * (1 - predict);
 
         for (int i = 0; i < inputs.length; i++) {
-            this.weights[i] = this.weights[i] - (learningRate * gradient * inputs[i]);
+            this.weights[i] -= learningRate * gradient * inputs[i];
         }
 
-        this.bias = this.bias - learningRate * gradient;
+        this.bias -= learningRate * gradient;
     }
 
     private static void validateLength(double[] inputs, double[] weights) {
