@@ -14,7 +14,7 @@ public final class Perceptron implements Neuron {
 
     public Perceptron(double[] weights, double bias, String name) {
         this(weights, bias);
-        this.name = name;
+        this.name = Objects.requireNonNull(name);
     }
 
     public Perceptron(double[] weights, double bias) {
@@ -28,11 +28,12 @@ public final class Perceptron implements Neuron {
     }
 
     @Override public double predict(double[] inputs) {
-        validateLength(inputs, weights);
+        Objects.requireNonNull(inputs);
+        validateLength(inputs, this.weights);
 
         double sum = this.bias;
         for (int i = 0; i < inputs.length; i++) {
-            sum += inputs[i] * weights[i];
+            sum += inputs[i] * this.weights[i];
         }
 
         return sum > 0 ? 1 : 0;
@@ -42,10 +43,10 @@ public final class Perceptron implements Neuron {
         double error = target - predict(inputs);
 
         for (int i = 0; i < this.weights.length; i++) {
-            weights[i] = weights[i] + (learningRate * error * inputs[i]);
+            this.weights[i] += learningRate * error * inputs[i];
         }
 
-        bias += learningRate * error;
+        this.bias += learningRate * error;
     }
 
     private static void validateLength(double[] inputs, double[] weights) {
@@ -59,14 +60,14 @@ public final class Perceptron implements Neuron {
     }
 
     public double[] getWeights() {
-        return weights.clone();
+        return this.weights.clone();
     }
 
     public double getBias() {
-        return bias;
+        return this.bias;
     }
 
     public String getName() {
-        return name;
+        return this.name;
     }
 }
