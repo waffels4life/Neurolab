@@ -38,9 +38,10 @@ public final class Linear implements Neuron {
 
     @Override public void learn(double[] inputs, double target, double learningRate) {
         double error = target - predict(inputs);
+        if (error == 0) return;
 
         for (int i = 0; i < inputs.length; i++) {
-            this.weights[i] = this.weights[i] + (learningRate * error * inputs[i]);
+            this.weights[i] += learningRate * error * inputs[i];
         }
 
         this.bias += learningRate * error;

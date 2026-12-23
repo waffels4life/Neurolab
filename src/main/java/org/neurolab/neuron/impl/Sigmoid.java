@@ -64,6 +64,9 @@ public final class Sigmoid implements Neuron {
     @Override public void learn(double[] inputs, double target, double learningRate) {
         double predict = predict(inputs);
         double error = predict - target;
+
+        if (error == 0) return;
+
         double gradient = error * predict * (1 - predict);
 
         for (int i = 0; i < inputs.length; i++) {
