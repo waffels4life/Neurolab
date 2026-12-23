@@ -41,6 +41,7 @@ public final class Perceptron implements Neuron {
 
     @Override public void learn(double[] inputs, double target, double learningRate) {
         double error = target - predict(inputs);
+        if (error == 0) return;
 
         for (int i = 0; i < this.weights.length; i++) {
             this.weights[i] += learningRate * error * inputs[i];
